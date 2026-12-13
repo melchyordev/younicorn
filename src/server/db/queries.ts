@@ -1,5 +1,3 @@
-import type { D1Database } from "@cloudflare/workers-types";
-
 import { getDb } from "./db";
 import * as schema from "./schema";
 import type { NewSubscriber } from "./schema";

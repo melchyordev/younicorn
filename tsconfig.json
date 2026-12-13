@@ -1,6 +1,12 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"],
+  "include": [
+    "src",
+    "cloudflare.config.ts",
+    ".cloudflare/types",
+    ".astro/types.d.ts",
+    "worker-configuration.d.ts"
+  ],
   "exclude": ["dist"],
   "compilerOptions": {
     "paths": {
