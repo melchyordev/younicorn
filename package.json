@@ -26,14 +26,14 @@
     "worker": "wrangler dev"
   },
   "dependencies": {
-    "@astrojs/react": "6.0.6",
+    "@astrojs/react": "7.1.10",
     "@lucide/astro": "1.89.0",
     "@tailwindcss/vite": "4.3.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "astro": "7.5.0",
     "drizzle-orm": "0.45.4",
-    "hono": "4.13.24",
+    "hono": "5.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwindcss": "4.3.5"

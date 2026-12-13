@@ -20,8 +20,6 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
-# jetbrains setting folder
-.idea/
-
-# wrangler
+# cf stuff
+.cloudflare/
 .wrangler/
