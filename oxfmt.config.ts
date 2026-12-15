@@ -6,7 +6,7 @@ export default defineConfig({
     sortScripts: true,
   },
   sortTailwindcss: {
-    stylesheet: "./src/client/styles/global.css",
+    stylesheet: "./client/src/styles/global.css",
   },
-  ignorePatterns: [".cloudflare/types/index.d.ts", "worker-configuration.d.ts"],
+  ignorePatterns: ["./server/.cloudflare/types/index.d.ts"],
 });

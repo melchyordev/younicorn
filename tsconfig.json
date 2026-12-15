@@ -1,18 +1,22 @@
 {
-  "extends": "astro/tsconfigs/strict",
-  "include": [
-    "src",
-    "cloudflare.config.ts",
-    ".cloudflare/types",
-    ".astro/types.d.ts",
-    "worker-configuration.d.ts"
-  ],
-  "exclude": ["dist"],
   "compilerOptions": {
-    "paths": {
-      "@/*": ["./src/*"]
-    },
-    "jsx": "react-jsx",
-    "jsxImportSource": "react"
+    "strict": true,
+    "target": "ESNext",
+    "module": "esnext",
+    "lib": ["ESNext"],
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowJs": true,
+    "allowSyntheticDefaultImports": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "jsx": "preserve"
   }
 }

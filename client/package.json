@@ -1,0 +1,23 @@
+{
+  "name": "client",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build": "bun run --bun astro build",
+    "dev": "bun run --bun astro dev"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.10",
+    "@lucide/astro": "1.89.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "astro": "7.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "daisyui": "5.8.3"
+  }
+}

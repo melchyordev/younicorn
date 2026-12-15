@@ -4,7 +4,6 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
   integrations: [react()],
-  srcDir: "./src/client",
   vite: {
     plugins: [tailwindcss()],
     server: {

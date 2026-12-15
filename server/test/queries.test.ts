@@ -1,11 +1,9 @@
 import { beforeEach, expect, it, mock } from "bun:test";
 
-import type { D1Database } from "@cloudflare/workers-types";
+import { insertSubscriber } from "@server/db/queries";
+import type { NewSubscriber } from "@server/db/schema";
+import * as schema from "@server/db/schema";
 import { reset } from "drizzle-seed";
-
-import { insertSubscriber } from "@/server/db/queries";
-import type { NewSubscriber } from "@/server/db/schema";
-import * as schema from "@/server/db/schema";
 
 import { getTestDb } from "./get-test-db";
 
@@ -14,7 +12,7 @@ beforeEach(async () => {
   await reset(db, schema);
 });
 
-mock.module("../src/server/db/db.ts", () => {
+mock.module("../src/db/db.ts", () => {
   return {
     getDb: () => getTestDb(),
   };
@@ -23,6 +21,7 @@ mock.module("../src/server/db/db.ts", () => {
 it("insert a new subscriber", async () => {
   const newSubscriber: NewSubscriber = { email: "email@test.com" };
   const subscriber = await insertSubscriber({} as D1Database, newSubscriber);
+  if (!subscriber) expect.unreachable("expected subscriber to be defined");
   expect(subscriber.email).toBe(newSubscriber.email);
   expect(subscriber.id).toBeDefined();
   expect(subscriber.createdAt).toBeDefined();

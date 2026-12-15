@@ -1,0 +1,28 @@
+{
+  "name": "server",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "db:migrate:local": "cf d1 migrations apply younicorn-local-db --dir ./server/src/db/migrations --local",
+    "db:migrate:prod": "cf d1 migrations apply replace-with-prod-d1-id --dir ./server/src/db/migrations",
+    "db:migrate:stg": "cf d1 migrations apply a526001d-66c5-4ecb-9893-542e4173b03c --dir ./server/src/db/migrations",
+    "deploy:preview": "cf previews deploy --preview-name staging",
+    "deploy:prod": "cf deploy",
+    "dev": "cf dev --port 8787",
+    "dryrun": "cf deploy --dry-run",
+    "test": "bun run test:db:create && bun test && bun run test:db:delete",
+    "test:db:create": "bun run ./test/create-test-db.ts",
+    "test:db:delete": "bun run ./test/delete-test-db.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.3",
+    "cf": "1.1.0",
+    "drizzle-kit": "0.31.11",
+    "drizzle-seed": "0.3.1",
+    "vite": "8.4.2"
+  }
+}

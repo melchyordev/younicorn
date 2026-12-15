@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@server/*": ["./src/*"]
+    },
+    "types": ["bun"]
+  },
+  "include": ["src/**/*", "test/**/*", ".cloudflare/types/index.d.ts"]
+}
